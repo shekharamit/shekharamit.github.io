@@ -1,0 +1,118 @@
+# ─────────────────────────────────────────────────────────────
+#  EXPERIENCE — newest first. Each entry becomes a timeline stage.
+#   impact:  1–4 outcome bullets (shown first, bold numbers welcome via **…**)
+#   detail:  what you actually did (shown when the card is expanded)
+#   placeholder: true  → renders as a dashed "to be filled in" card
+# ─────────────────────────────────────────────────────────────
+
+- company: Capital One
+  team: FS AI Labs
+  title: Director, ML Engineering
+  previously: Distinguished ML Engineer
+  start: "2025"            # TODO: confirm start month/year
+  end: Present
+  location: ""             # TODO
+  placeholder: true
+  summary: >
+    TODO — Amit to fill in. Check Capital One's external-communications policy before
+    describing internal systems, scale or results.
+  impact: []
+  detail: []
+  stack: []
+
+- company: Synechron
+  client: TIAA
+  title: Director – Technology, ML Engineering & Operations
+  start: Apr 2023
+  end: Dec 2024           # GUESS: resume said "Present" as of end-2024
+  location: Charlotte, NC
+  summary: >
+    Owned the path from GenAI experiment to production for compliance use cases in the
+    CDAIO group, on Google Cloud.
+  impact:
+    - Led AI innovation within the CDAIO group across a **$4M+** AI/ML portfolio.
+    - Shipped Gemini 1.5 Pro compliance inference with a **RAG verification layer** that checks every LLM claim against the source transcript.
+    - Put **DLP de-identification** in front of every LLM call, so no sensitive data reached the model.
+  detail:
+    - Designed Apache Beam / Dataflow pipelines for speech-to-text and LLM-powered compliance inference, integrated with BigQuery and Vertex AI.
+    - Built modular Terraform IaC for Cloud Workflows, Pub/Sub, Eventarc and Cloud Scheduler orchestration.
+    - Designed event-driven workflows for processing, inference and validation against business SLAs.
+    - Improved speech-to-text accuracy and Dataflow job performance.
+  stack: [Gemini, Vertex AI, Dataflow, Apache Beam, BigQuery, Cloud DLP, Terraform, Pub/Sub]
+
+- company: Synechron
+  client: PNC Bank
+  title: ML Engineering Lead     # GUESS: title not stated on resume
+  start: Apr 2021                # GUESS: resume doesn't date the PNC engagement
+  end: Mar 2023
+  location: ""
+  summary: >
+    Set the bank's standard for how ML models get containerized, served and integrated.
+  impact:
+    - Re-engineered customer-facing systems with ML to prevent fraud and penalties — **millions** in potential annual losses avoided.
+    - Wrote the organization's **containerized deployment standard** (Kubernetes, TF Serving, FastAPI).
+  detail:
+    - Developed, assessed and improved ML models and integrated them into existing applications.
+    - Evaluated and integrated Kubeflow, MLflow and OpenShift to streamline ML workflows.
+    - Led prototyping and proofs of concept for new ML frameworks.
+  stack: [Kubernetes, TensorFlow Serving, FastAPI, Kubeflow, MLflow, OpenShift]
+
+- company: Tata Consultancy Services
+  client: Microsoft
+  title: ML Architect & Senior Data Scientist
+  start: May 2018
+  end: Mar 2021
+  location: Seattle, WA
+  summary: >
+    Led a seven-person data-science team for Microsoft corporate finance, owning a ~$700K portfolio.
+  impact:
+    - Lifted revenue-forecast accuracy by **6–18%** across multiple reporting hierarchies.
+    - Improved risk and compliance classification outcomes by **10–30%**.
+    - Introduced **MLOps** to the team's data-science and engineering process.
+  detail:
+    - Built framework-based solutions that gave finance fast access to initial forecasts.
+    - Developed classification models for risk and compliance problems.
+    - Worked across Azure ML, Databricks, SQL, Python, R and Power BI.
+  stack: [Azure ML, Databricks, Python, R, SQL, Power BI]
+
+- company: Genpact
+  client: CommScope, GE Aviation
+  title: Senior Data Scientist
+  start: Apr 2017
+  end: May 2018
+  location: Bengaluru, India
+  summary: >
+    Ran analytics solutions end to end, from data prep to stakeholder insight.
+  impact:
+    - Monthly revenue forecasts for **~55 product lines**, **7–18%** more accurate.
+    - Stood up the team's **Azure ML platform** for scalable model deployment.
+  detail:
+    - Market-basket analysis of customer product mix.
+    - Customer payment-pattern prediction model.
+    - Fully automated data preparation in R.
+  stack: [Azure ML, R, Python]
+
+- company: Principal Financial Group
+  title: Senior Analyst
+  start: Sep 2013
+  end: Mar 2017
+  location: Pune, India
+  summary: >
+    Statistical and ML models for insurance and mutual-fund services.
+  impact:
+    - Built a targeted mutual-fund propensity model from income, portfolio, demographics and risk appetite to focus customer outreach.
+  detail:
+    - Quality analyst for one of Principal's key group-insurance products.
+  stack: [Statistics, R, SQL]
+
+- company: Synechron Technologies
+  title: Software Quality Analyst
+  start: Oct 2010
+  end: Aug 2013
+  location: Pune, India
+  summary: Where it started — testing a data-warehouse application and field-service software.
+  impact: []
+  detail:
+    - Manual and database testing for a data-warehouse application.
+    - Tested field-service management software covering customer interactions and claims.
+  stack: [SQL]

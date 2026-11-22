@@ -1,0 +1,42 @@
+---
+import { education, profile } from '../lib/content';
+const edu = education(); const p = profile();
+---
+<section id="education">
+  <div class="wrap">
+    <p class="eyebrow">Education</p>
+    <ul class="edu">
+      {edu.map((e) => (
+        <li class="reveal"><span class="yr mono">{e.year}</span><span class="t">{e.title}</span><span class="o">{e.org}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<footer id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Building something hard<br />with ML? <em>Let's talk.</em></h2>
+    <a class="mail" href={`mailto:${p.email}`}>{p.email}</a>
+    <ul class="links">
+      {p.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+    </ul>
+    <p class="fine mono">{p.location} · Built with Astro · <span class="no-print">Press <kbd>⌘</kbd> <kbd>K</kbd> to jump anywhere, or print this page for a résumé.</span></p>
+  </div>
+</footer>
+<style>
+  .edu { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--ink); }
+  .edu li { display: grid; grid-template-columns: 140px 1fr 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .yr { font-size: 13px; color: var(--accent); }
+  .t { font: 400 22px/1.2 var(--serif); }
+  .o { color: var(--ink-2); font-size: 15px; }
+  footer { padding: clamp(72px, 10vw, 128px) 0 48px; background: var(--ink); color: var(--paper); }
+  footer .eyebrow { color: color-mix(in srgb, var(--paper) 60%, transparent); }
+  footer h2 { max-width: none; }
+  .mail { font: 400 clamp(26px, 4.5vw, 52px)/1.1 var(--serif); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 8px; word-break: break-all; }
+  .links { list-style: none; padding: 0; margin: 32px 0 64px; display: flex; gap: 24px; flex-wrap: wrap; font-family: var(--mono); font-size: 14px; }
+  .fine { font-size: 12px; color: color-mix(in srgb, var(--paper) 55%, transparent); }
+  footer kbd { background: transparent; color: inherit; border-color: color-mix(in srgb, var(--paper) 30%, transparent); }
+  @media (max-width: 720px) { .edu li { grid-template-columns: 1fr; gap: 4px; } }
+  @media print { footer { background: none; color: #000; padding: 12pt 0; } footer h2 { display: none; } .mail { font-size: 14pt; } }
+</style>

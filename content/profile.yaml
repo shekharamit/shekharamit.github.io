@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────
+#  PROFILE — the hero, impact numbers, and contact links.
+#  Edit freely; the dev server reloads on save.
+#  Lines marked "GUESS" are wording Claude inferred — check them.
+# ─────────────────────────────────────────────────────────────
+
+name: Amit Shekhar
+location: Charlotte, NC
+
+# Small status line above your name.
+# GUESS: title as you described it; edit once the Capital One entry is final.
+now: Director, ML Engineering · Capital One FS AI Labs
+
+# The hero sentence. Keep it to one idea.
+# GUESS: rewritten from your resume summary to lead with outcome.
+headline: I take machine learning from the notebook to regulated production — and make it stay there.
+
+# These rotate after "I build …" in the hero.
+rotating:
+  - LLM inference pipelines
+  - grounded GenAI for compliance
+  - MLOps platforms that teams adopt
+  - forecasting systems finance trusts
+  - ML engineering teams
+
+intro: >
+  Fourteen years across banking, insurance and big-tech finance, most of them spent on the
+  unglamorous half of AI: the pipelines, guardrails, deployment standards and teams that
+  turn a promising model into a system a regulated business can depend on.
+
+# Impact strip. `value` animates from 0. `prefix`/`suffix` wrap it.
+impact:
+  - value: 4
+    prefix: "$"
+    suffix: "M+"
+    label: AI/ML portfolio led at TIAA
+  - value: 18
+    prefix: "up to "
+    suffix: "%"
+    label: forecast-accuracy lift, Microsoft corporate finance
+  - value: 7
+    suffix: ""
+    label: data scientists led on the Microsoft engagement
+  - value: 14
+    suffix: "+"
+    label: years in data, ML and AI engineering   # GUESS: counted from 2013 analytics work → 2026
+
+email: shekharamit.07@gmail.com   # Phone number intentionally left off the public site.
+links:
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/REPLACE-ME   # TODO: your LinkedIn URL
+  - label: GitHub
+    url: https://github.com/REPLACE-ME            # TODO: your GitHub username
+  # - label: Google Scholar
+  #   url: https://scholar.google.com/...
+
+# Optional: drop a PDF into /public and set this to e.g. /resume.pdf
+resumePdf: ""

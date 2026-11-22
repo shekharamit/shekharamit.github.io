@@ -1,0 +1,81 @@
+---
+import { experience, inline } from '../lib/content';
+const roles = experience();
+---
+<section id="career">
+  <div class="wrap">
+    <p class="eyebrow">Career</p>
+    <h2 class="reveal">From QA analyst to <em>ML engineering director</em></h2>
+    <ol class="tl" data-timeline>
+      <span class="rail" aria-hidden="true"><span class="fill"></span></span>
+      {roles.map((r) => (
+        <li class:list={['role reveal', { ph: r.placeholder }]}>
+          <span class="pin" aria-hidden="true"></span>
+          <div class="when mono">{r.start} — {r.end}<br /><span>{r.location}</span></div>
+          <div class="card">
+            <h3>{r.title}</h3>
+            <p class="co">
+              <strong>{r.company}</strong>{r.team && <> · {r.team}</>}{r.client && <span class="client"> · client: {r.client}</span>}
+              {r.previously && <span class="client"> · previously {r.previously}</span>}
+            </p>
+            {r.placeholder && <p class="todo mono">✎ placeholder — edit content/experience.yaml</p>}
+            <p class="sum">{r.summary}</p>
+            {r.impact.length > 0 && (
+              <ul class="impact">{r.impact.map((b) => <li set:html={inline(b)} />)}</ul>
+            )}
+            {(r.detail.length > 0 || r.stack.length > 0) && (
+              <details class="role-detail">
+                <summary class="mono">details</summary>
+                <ul>{r.detail.map((b) => <li set:html={inline(b)} />)}</ul>
+                {r.stack.length > 0 && <p class="stack mono">{r.stack.join(' · ')}</p>}
+              </details>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+  .rail { position: absolute; left: 180px; top: 8px; bottom: 8px; width: 1px; background: var(--rule); }
+  .fill { position: absolute; inset: 0 0 auto 0; height: calc(var(--t, 0) * 100%); background: var(--accent); }
+  .role { display: grid; grid-template-columns: 180px 1fr; position: relative; padding: 0 0 40px; }
+  .pin { position: absolute; left: 175px; top: 6px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--ink); }
+  .role.ph .pin { border-color: var(--accent); background: var(--accent); }
+  .when { font-size: 12px; color: var(--ink-2); padding-right: 28px; line-height: 1.6; }
+  .when span { color: var(--ink-3); }
+  .card { padding-left: 36px; }
+  .ph .card { border: 1px dashed var(--accent); border-radius: 12px; padding: 20px 24px; margin-left: 28px; background: var(--accent-soft); }
+  h3 { font: 500 20px/1.25 var(--sans); margin: 0 0 4px; }
+  .co { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; }
+  .client { color: var(--ink-3); }
+  .todo { font-size: 12px; color: var(--accent); margin: 0 0 8px; }
+  .sum { margin: 0 0 10px; color: var(--ink-2); max-width: 64ch; }
+  .impact { margin: 0; padding: 0; list-style: none; max-width: 68ch; }
+  .impact li { position: relative; padding-left: 20px; margin: 6px 0; }
+  .impact li::before { content: '↗'; position: absolute; left: 0; color: var(--accent); font-size: 13px; }
+  details { margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+  summary { cursor: pointer; font-size: 12px; color: var(--ink-3); list-style: none; }
+  summary::before { content: '+ '; color: var(--accent); }
+  details[open] summary::before { content: '− '; }
+  details ul { margin: 8px 0; padding-left: 18px; max-width: 68ch; }
+  .stack { font-size: 12px; color: var(--ink-3); }
+  @media (max-width: 720px) {
+    .rail { left: 5px; } .pin { left: 0; }
+    .role { grid-template-columns: 1fr; padding-left: 28px; }
+    .card { padding-left: 0; margin-top: 6px; } .ph .card { margin-left: 0; }
+  }
+</style>
+<script>
+  const tl = document.querySelector<HTMLElement>('[data-timeline]');
+  if (tl) {
+    const upd = () => {
+      const r = tl.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+      tl.style.setProperty('--t', String(t));
+    };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+</script>

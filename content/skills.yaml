@@ -1,0 +1,11 @@
+# Grouped toolbox. Visitors can filter by group.
+- group: GenAI & LLMs
+  items: [Gemini, LLM system design, RAG, Vector databases, LangChain, LangSmith, vLLM, Hallucination mitigation]
+- group: ML Engineering & MLOps
+  items: [ML system architecture, Kubeflow Pipelines, MLflow, TensorFlow Serving, FastAPI, Docker, Kubernetes, OpenShift, Terraform]
+- group: Cloud & Data
+  items: [Google Cloud, Vertex AI, Dataflow / Beam, BigQuery, Pub/Sub, Azure ML, Databricks, Spark]
+- group: Modeling
+  items: [Statistics, Forecasting, Classification, Deep learning, TensorFlow, Python, R, SQL]
+- group: Leadership
+  items: [AI portfolio management, Team leadership, Production standards, Stakeholder alignment]

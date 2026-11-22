@@ -1,0 +1,82 @@
+---
+import { profile } from '../lib/content';
+const p = profile();
+const cmds = [
+  { label: 'Go to selected work', href: '#work', hint: 'section' },
+  { label: 'Go to how I build', href: '#how', hint: 'section' },
+  { label: 'Go to career timeline', href: '#career', hint: 'section' },
+  { label: 'Go to toolbox', href: '#toolbox', hint: 'section' },
+  { label: 'Go to education', href: '#education', hint: 'section' },
+  { label: `Email ${p.name.split(' ')[0]}`, href: `mailto:${p.email}`, hint: 'contact' },
+  ...p.links.map((l) => ({ label: `Open ${l.label}`, href: l.url, hint: 'link' })),
+  { label: 'Copy email address', action: 'copy', hint: 'action' },
+  { label: 'Toggle dark mode', action: 'theme', hint: 'action' },
+  { label: 'Print as résumé', action: 'print', hint: 'action' },
+];
+---
+<div class="palette" hidden data-palette>
+  <div class="scrim" data-close></div>
+  <div class="box" role="dialog" aria-modal="true" aria-label="Command menu">
+    <input type="text" placeholder="Type a command or search…" aria-label="Search commands" />
+    <ul role="listbox">
+      {cmds.map((c) => (
+        <li role="option" data-href={c.href} data-action={c.action} data-email={c.action === 'copy' ? p.email : undefined}>
+          <span>{c.label}</span><span class="h mono">{c.hint}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="foot mono"><kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>↵</kbd> select · <kbd>esc</kbd> close</p>
+  </div>
+</div>
+<style>
+  .palette { position: fixed; inset: 0; z-index: 100; display: grid; place-items: start center; padding: 14vh 16px 0; }
+  .palette[hidden] { display: none; }
+  .scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--ink) 40%, transparent); backdrop-filter: blur(3px); }
+  .box { position: relative; width: min(560px, 100%); background: var(--card); border: 1px solid var(--rule); border-radius: 14px;
+    box-shadow: 0 30px 80px -20px #0006; overflow: hidden; animation: pop .18s ease; }
+  @keyframes pop { from { transform: scale(.97); opacity: 0; } }
+  input { width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: none; color: var(--ink);
+    font: 400 17px var(--sans); padding: 18px 20px; outline: none; }
+  ul { list-style: none; margin: 0; padding: 6px; max-height: 50vh; overflow: auto; }
+  li { display: flex; justify-content: space-between; padding: 11px 14px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+  li.sel { background: var(--accent-soft); color: var(--accent); }
+  li[hidden] { display: none; }
+  .h { font-size: 11px; color: var(--ink-3); }
+  .foot { font-size: 11px; color: var(--ink-3); margin: 0; padding: 10px 16px; border-top: 1px solid var(--rule); display: flex; gap: 4px; align-items: center; }
+</style>
+<script>
+  const pal = document.querySelector<HTMLElement>('[data-palette]')!;
+  const input = pal.querySelector('input')!;
+  const items = [...pal.querySelectorAll<HTMLLIElement>('li')];
+  let sel = 0;
+  const visible = () => items.filter((i) => !i.hidden);
+  const mark = () => visible().forEach((i, k) => i.classList.toggle('sel', k === sel));
+  const open = () => { pal.hidden = false; input.value = ''; filter(); input.focus(); };
+  const close = () => { pal.hidden = true; };
+  const filter = () => {
+    const q = input.value.toLowerCase().trim();
+    items.forEach((i) => (i.hidden = !!q && !i.textContent!.toLowerCase().includes(q)));
+    sel = 0; mark();
+  };
+  const run = (li?: HTMLLIElement) => {
+    if (!li) return; close();
+    const { href, action, email } = li.dataset;
+    if (href) { href.startsWith('http') ? window.open(href, '_blank', 'noopener') : (location.href = href); }
+    else if (action === 'theme') document.querySelector<HTMLButtonElement>('[data-theme-toggle]')?.click();
+    else if (action === 'print') setTimeout(() => print(), 50);
+    else if (action === 'copy' && email) navigator.clipboard?.writeText(email);
+  };
+  input.addEventListener('input', filter);
+  items.forEach((li) => li.addEventListener('click', () => run(li)));
+  pal.querySelector('[data-close]')!.addEventListener('click', close);
+  document.querySelectorAll('[data-open-palette]').forEach((b) => b.addEventListener('click', open));
+  addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.hidden ? open() : close(); return; }
+    if (pal.hidden) return;
+    const v = visible();
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % v.length; mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + v.length) % v.length; mark(); }
+    else if (e.key === 'Enter') run(v[sel]);
+  });
+</script>

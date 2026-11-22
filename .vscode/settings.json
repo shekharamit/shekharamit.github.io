@@ -1,0 +1,1 @@
+{ "files.associations": { "*.md": "markdown" }, "editor.wordWrap": "on", "[yaml]": { "editor.tabSize": 2 } }

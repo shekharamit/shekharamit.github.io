@@ -1,0 +1,95 @@
+/* ─── Design tokens ───────────────────────────────────────────
+   Change the accent or fonts here and the whole site follows. */
+:root {
+  --paper: #f4f1ea;
+  --paper-2: #ebe6db;
+  --ink: #17161a;
+  --ink-2: #4a4750;
+  --ink-3: #8a8690;
+  --rule: #d8d2c4;
+  --accent: #e2481c;
+  --accent-soft: #e2481c1f;
+  --ok: #2f7d4f;
+  --card: #fbf9f4;
+
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --sans: 'Inter Tight', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --wrap: 1120px;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #111013; --paper-2: #18171b; --ink: #efebe3; --ink-2: #b5b0a8; --ink-3: #75717a;
+    --rule: #2a282e; --accent: #ff6a3d; --accent-soft: #ff6a3d22; --ok: #5fc08a; --card: #16151a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --paper: #111013; --paper-2: #18171b; --ink: #efebe3; --ink-2: #b5b0a8; --ink-3: #75717a;
+  --rule: #2a282e; --accent: #ff6a3d; --accent-soft: #ff6a3d22; --ok: #5fc08a; --card: #16151a;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* faint engineering-paper grid */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 48px 48px; opacity: .35;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+}
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+strong { font-weight: 600; color: var(--ink); }
+::selection { background: var(--accent); color: var(--paper); }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.mono { font-family: var(--mono); }
+.eyebrow {
+  font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+  display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ''; width: 8px; height: 8px; background: var(--accent); display: inline-block; }
+
+section { padding: clamp(64px, 10vw, 120px) 0; border-top: 1px solid var(--rule); }
+h2 {
+  font: 400 clamp(36px, 5vw, 56px)/1.05 var(--serif); letter-spacing: -.01em;
+  margin: 16px 0 40px; max-width: 18ch;
+}
+h2 em { color: var(--accent); }
+
+/* reveal-on-scroll */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+kbd {
+  font: 500 11px/1 var(--mono); padding: 3px 6px; border: 1px solid var(--rule);
+  border-bottom-width: 2px; border-radius: 4px; background: var(--card); color: var(--ink-2);
+}
+
+/* ─── Print: the page doubles as a one-file resume ─── */
+@media print {
+  :root { --paper: #fff; --card: #fff; --ink: #000; --ink-2: #222; --ink-3: #555; --rule: #ccc; }
+  body { font-size: 11pt; }
+  body::before, .no-print, nav.top, .palette, .pipeline-svg { display: none !important; }
+  section { padding: 18pt 0; break-inside: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  h2 { font-size: 20pt; margin: 4pt 0 10pt; }
+  .role-detail { display: block !important; }
+  a { text-decoration: none; }
+}

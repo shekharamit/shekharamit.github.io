@@ -1,0 +1,22 @@
+---
+// The page is just an ordered list of sections. Reorder or remove lines to rearrange the site.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Impact from '../components/Impact.astro';
+import Work from '../components/Work.astro';
+import Pipeline from '../components/Pipeline.astro';
+import Career from '../components/Career.astro';
+import Toolbox from '../components/Toolbox.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../lib/content';
+const p = profile();
+---
+<Base title={`${p.name} — ML Engineering`} description={p.headline}>
+  <Hero />
+  <Impact />
+  <Work />
+  <Pipeline />
+  <Career />
+  <Toolbox />
+  <Contact />
+</Base>

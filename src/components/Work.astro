@@ -1,0 +1,44 @@
+---
+const files = import.meta.glob<any>('../../content/work/*.md', { eager: true });
+const items = Object.values(files).sort((a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99));
+---
+<section id="work">
+  <div class="wrap">
+    <p class="eyebrow">Selected work</p>
+    <h2 class="reveal">Systems that made it to <em>production</em></h2>
+    <div class="list">
+      {items.map((w, i) => {
+        const f = w.frontmatter; const Body = w.Content;
+        return (
+          <article class="case reveal">
+            <div class="meta">
+              <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+              <p class="org mono">{f.org}<br /><span>{f.year}</span></p>
+            </div>
+            <div class="main">
+              <h3>{f.title}</h3>
+              <p class="metric">{f.metric}</p>
+              <div class="body"><Body /></div>
+              <ul class="tags">{(f.tags ?? []).map((t: string) => <li class="mono">{t}</li>)}</ul>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<style>
+  .case { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 36px 0; border-top: 1px solid var(--rule); }
+  .case:first-child { border-top: 1px solid var(--ink); }
+  .n { font-size: 13px; color: var(--accent); }
+  .org { font-size: 12px; color: var(--ink-2); margin: 8px 0 0; line-height: 1.6; }
+  .org span { color: var(--ink-3); }
+  h3 { font: 400 clamp(26px, 3vw, 36px)/1.1 var(--serif); margin: 0 0 10px; }
+  .metric { display: inline-block; font: 500 13px/1 var(--mono); color: var(--accent); background: var(--accent-soft);
+    padding: 7px 10px; border-radius: 6px; margin: 0 0 18px; }
+  .body { color: var(--ink-2); max-width: 66ch; }
+  .body :global(p) { margin: 0 0 12px; }
+  .tags { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 11px; border: 1px solid var(--rule); border-radius: 99px; padding: 4px 10px; color: var(--ink-2); }
+  @media (max-width: 760px) { .case { grid-template-columns: 1fr; gap: 8px; } }
+</style>

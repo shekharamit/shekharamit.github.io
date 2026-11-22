@@ -1,0 +1,26 @@
+# The interactive "anatomy of a production LLM system" diagram.
+# Based on the TIAA compliance pipeline on your resume, described generically.
+# Each stage is a clickable node. Keep `name` short (≤ 14 chars).
+title: Anatomy of a grounded LLM pipeline
+caption: >
+  The pattern behind the compliance system I led at TIAA: every model output is checked
+  against its source before anyone downstream sees it.
+stages:
+  - name: Ingest
+    tech: Pub/Sub · Eventarc · Scheduler
+    note: Event-driven triggers so every call is processed once, on schedule, with a replayable trail.
+  - name: Transcribe
+    tech: Dataflow · Apache Beam
+    note: Speech-to-text at batch scale, tuned for accuracy on domain vocabulary.
+  - name: De-identify
+    tech: Cloud DLP
+    note: Sensitive data is masked before any model sees it — a precondition, not an afterthought.
+  - name: Infer
+    tech: Gemini 1.5 Pro · Vertex AI
+    note: The LLM extracts and classifies compliance-relevant content under a structured contract.
+  - name: Verify
+    tech: Embeddings · similarity search
+    note: RAG back against the original transcript — each claim must be grounded or it's flagged.
+  - name: Serve
+    tech: BigQuery · Cloud Workflows
+    note: Verified results land with lineage, for reviewers and downstream reporting within SLA.

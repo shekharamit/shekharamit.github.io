@@ -20,7 +20,7 @@ const reloadOnContent = () => ({
 //   project site (username.github.io/repo)  → also set base: '/repo'
 // For Vercel / Netlify you can leave both as they are.
 export default defineConfig({
-  site: 'https://example.github.io', // TODO: replace with your URL
+  site: 'https://shekharamit.github.io',
   // base: '/profile-site',
   vite: { plugins: [reloadOnContent()] },
 });

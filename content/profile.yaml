@@ -5,28 +5,31 @@
 # ─────────────────────────────────────────────────────────────
 
 name: Amit Shekhar
-location: Charlotte, NC
+location: Dallas, TX
 
 # Small status line above your name.
-# GUESS: title as you described it; edit once the Capital One entry is final.
-now: Director, ML Engineering · Capital One FS AI Labs
+now: Director, Machine Learning Engineer · AI Labs, The Garage · Capital One
 
 # The hero sentence. Keep it to one idea.
-# GUESS: rewritten from your resume summary to lead with outcome.
-headline: I take machine learning from the notebook to regulated production — and make it stay there.
+headline: Most AI never makes it past the demo. Mine goes live — to real customers, inside a bank.
 
 # These rotate after "I build …" in the hero.
 rotating:
+  - AI products
+  - AI Agents
+  - conversational AI
+  - AI engineering teams
   - LLM inference pipelines
   - grounded GenAI for compliance
   - MLOps platforms that teams adopt
   - forecasting systems finance trusts
-  - ML engineering teams
 
 intro: >
-  Fourteen years across banking, insurance and big-tech finance, most of them spent on the
-  unglamorous half of AI: the pipelines, guardrails, deployment standards and teams that
-  turn a promising model into a system a regulated business can depend on.
+  Sixteen years across banking, insurance, big-tech finance and now auto finance, where I lead
+  a 14-engineer AI engineering team building AI products for Capital One's Auto business.
+  Most of those years went into the
+  unglamorous half of AI: the pipelines, guardrails, deployment standards and teams that turn a promising model
+  into a system a regulated business can depend on.
 
 # Impact strip. `value` animates from 0. `prefix`/`suffix` wrap it.
 impact:
@@ -38,19 +41,20 @@ impact:
     prefix: "up to "
     suffix: "%"
     label: forecast-accuracy lift, Microsoft corporate finance
-  - value: 7
-    suffix: ""
-    label: data scientists led on the Microsoft engagement
   - value: 14
+    suffix: ""
+    label: engineers on the AI engineering team I lead at Capital One
+  - value: 16
     suffix: "+"
-    label: years in data, ML and AI engineering   # GUESS: counted from 2013 analytics work → 2026
+    label: years in data, ML and AI engineering   # counted from first role in 2010
 
 email: shekharamit.07@gmail.com   # Phone number intentionally left off the public site.
 links:
   - label: LinkedIn
-    url: https://www.linkedin.com/in/REPLACE-ME   # TODO: your LinkedIn URL
-  - label: GitHub
-    url: https://github.com/REPLACE-ME            # TODO: your GitHub username
+    url: https://www.linkedin.com/in/shekharamit/
+  # GitHub hidden until there's code worth showing. Uncomment and set your username.
+  # - label: GitHub
+  #   url: https://github.com/YOUR-USERNAME
   # - label: Google Scholar
   #   url: https://scholar.google.com/...
 

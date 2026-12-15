@@ -5,18 +5,37 @@
 #   placeholder: true  → renders as a dashed "to be filled in" card
 # ─────────────────────────────────────────────────────────────
 
+# Capital One entries are kept deliberately general. Check Capital One's
+# external-communications policy before adding internal systems, scale or results.
+
 - company: Capital One
-  team: FS AI Labs
-  title: Director, ML Engineering
-  previously: Distinguished ML Engineer
-  start: "2025"            # TODO: confirm start month/year
+  team: AI Labs, The Garage
+  title: Director, Machine Learning Engineering
+  start: Apr 2026
   end: Present
-  location: ""             # TODO
-  placeholder: true
+  location: Plano, DFW, TX             # TODO
   summary: >
-    TODO — Amit to fill in. Check Capital One's external-communications policy before
-    describing internal systems, scale or results.
-  impact: []
+    Lead Capital One Auto's AI engineering team in AI Labs, building AI products that do real work in
+    real customer and business workflows, measured by the value they deliver on the ground.
+  impact:
+    - Lead an AI engineering team of **14 engineers**.
+    - Lead several projects in **conversational AI**.
+    - Active work in the **personal AI computer** space.
+  detail: []
+  stack: []
+
+- company: Capital One
+  team: AI Labs, The Garage
+  title: Distinguished Engineer
+  start: "2024"            # TODO: add the start month if you want it shown
+  end: Apr 2026
+  location: Plano, DFW, TX             # TODO
+  summary: >
+    Individual-contributor technical leader, hands-on with the AI products for Capital One's
+    Auto business.
+  impact:
+    - Lead for the **Auto Navigator AI Assistant**, live on capitalone.com/cars/assistant (Beta).
+    - Built the assistant's **car search**, which turns a shopper's request into real cars for sale.
   detail: []
   stack: []
 
@@ -24,7 +43,7 @@
   client: TIAA
   title: Director – Technology, ML Engineering & Operations
   start: Apr 2023
-  end: Dec 2024           # GUESS: resume said "Present" as of end-2024
+  end: "2024"             # TODO: add the month you moved to Capital One
   location: Charlotte, NC
   summary: >
     Owned the path from GenAI experiment to production for compliance use cases in the
@@ -45,7 +64,7 @@
   title: ML Engineering Lead     # GUESS: title not stated on resume
   start: Apr 2021                # GUESS: resume doesn't date the PNC engagement
   end: Mar 2023
-  location: ""
+  location: Seattle, WA
   summary: >
     Set the bank's standard for how ML models get containerized, served and integrated.
   impact:

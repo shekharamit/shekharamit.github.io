@@ -1,6 +1,6 @@
 # Grouped toolbox. Visitors can filter by group.
 - group: GenAI & LLMs
-  items: [Gemini, LLM system design, RAG, Vector databases, LangChain, LangSmith, vLLM, Hallucination mitigation]
+  items: [AI agents, Conversational AI, Gemini, LLM system design, RAG, Vector databases, LangChain, LangSmith, vLLM, Hallucination mitigation]
 - group: ML Engineering & MLOps
   items: [ML system architecture, Kubeflow Pipelines, MLflow, TensorFlow Serving, FastAPI, Docker, Kubernetes, OpenShift, Terraform]
 - group: Cloud & Data

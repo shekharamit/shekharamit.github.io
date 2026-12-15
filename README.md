@@ -22,7 +22,7 @@ Open the folder in VS Code and accept the recommended extensions (Astro, YAML).
 | To change…                               | Edit                          |
 |------------------------------------------|-------------------------------|
 | Name, headline, rotating phrases, impact numbers, email, links | `content/profile.yaml` |
-| Career timeline (incl. the Capital One placeholder) | `content/experience.yaml` |
+| Career timeline                          | `content/experience.yaml` |
 | "Selected work" case studies             | `content/work/*.md` (one file each; `order:` sets position) |
 | The interactive pipeline diagram         | `content/pipeline.yaml`       |
 | Toolbox chips and filter groups          | `content/skills.yaml`         |
@@ -37,13 +37,13 @@ copy one of the files in `content/work/` and change the frontmatter.
 
 Search the repo for `TODO` and `GUESS`:
 
-- **Capital One entry** in `content/experience.yaml` is a placeholder (`placeholder: true`
-  renders it as a dashed card). Remove that flag once it's filled in. Check Capital One's
-  external-communications policy before describing internal systems or numbers.
+- **Capital One entry** in `content/experience.yaml` is filled in but kept general (Auto,
+  AI products, 2024 – Present). Check Capital One's external-communications policy
+  before adding internal systems or numbers. Start month and location are still blank.
 - **LinkedIn / GitHub URLs** in `content/profile.yaml`.
 - **PNC dates and title**: the resume doesn't date the PNC engagement, so Apr 2021 – Mar 2023
   and "ML Engineering Lead" are guesses.
-- **TIAA end date** set to Dec 2024 (resume said "Present").
+- **TIAA end date** set to 2024, the year you joined Capital One. Add the month.
 - **Headline and intro** were rewritten from the resume summary to lead with outcomes.
 - **Case-study outcomes**: the TIAA one has no hard number yet. Add one if you can share it.
 - Phone number is deliberately left off the public site.

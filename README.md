@@ -6,7 +6,7 @@ and push.
 
 ## Run it locally
 
-Requires Node 20+ (`node -v`).
+Requires Node 22.23+ (`node -v`).
 
 ```bash
 npm install

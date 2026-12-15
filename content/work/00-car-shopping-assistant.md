@@ -1,5 +1,5 @@
 ---
-title: Auto Navigator AI Assistant
+title: Conversational AI assistant for car shopping
 org: Capital One
 year: 2024–26
 order: 0
@@ -11,8 +11,8 @@ tags: [Conversational AI, AI agents, Car search, LLMs]
      Have your manager or the comms team review before publishing. Don't add internal
      architecture, model or vendor names, usage numbers or roadmap. -->
 
-**What it is.** The [AI Assistant in Capital One's Auto Navigator](https://www.capitalone.com/cars/assistant)
-helps car shoppers find their next car by chatting with it: they describe what they want,
+**What it is.** A [conversational AI assistant](https://www.capitalone.com/cars/assistant), live on
+capitalone.com, that helps car shoppers find their next car by chatting with it: they describe what they want,
 then search and compare new and used cars.
 
 **My role.** I was the lead on the assistant and built its car-search capability, the part
